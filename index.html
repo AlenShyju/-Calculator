@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -477,6 +478,7 @@
             if (oxygen) totalExtras += 15.00;
             if (bariatric) totalExtras += 25.00;
             if (covid) totalExtras += 100.00;
+            totalExtras *= legs; // Multiply extras by number of legs to fix the issue
 
             let totalCost = totalBase + totalMileage + totalWait + totalExtras;
 
