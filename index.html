@@ -1,517 +1,990 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CareTrips -  Quote Calculator</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>CareTrips | Animated Transport Quote Calculator + 2026 Holidays</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
-        
+
         body {
-            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
-            color: #e0f7fa;
+            background: radial-gradient(circle at 15% 20%, #0a1c24, #030b0f);
+            font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+            color: #eef5fc;
             min-height: 100vh;
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
+            padding: 28px 24px;
+            position: relative;
+            overflow-x: hidden;
         }
-        
-        .container {
+
+        /* Animated background particles */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
             width: 100%;
-            max-width: 800px;
-            margin: 0 auto;
-        }
-        
-        .header {
-            text-align: center;
-            margin-bottom: 30px;
-            position: relative;
-            padding: 20px;
-        }
-        
-        .logo {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 15px;
-            gap: 15px;
-        }
-        
-        .logo-icon {
-            font-size: 2.5rem;
-            color: #00e5ff;
-            text-shadow: 0 0 10px rgba(0, 229, 255, 0.7);
-            animation: pulse 2s infinite;
-        }
-        
-        .logo-text {
-            font-size: 2.8rem;
-            font-weight: 700;
-            background: linear-gradient(45deg, #00e5ff, #00b8d4);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            text-shadow: 0 0 15px rgba(0, 229, 255, 0.5);
-            letter-spacing: 1px;
-        }
-        
-        h1 {
-            font-size: 1.8rem;
-            font-weight: 300;
-            margin-bottom: 10px;
-            color: #e0f7fa;
-        }
-        
-        .subtitle {
-            color: #80deea;
-            font-size: 1rem;
-            margin-bottom: 20px;
-        }
-        
-        .calculator {
-            background: rgba(15, 23, 42, 0.8);
-            backdrop-filter: blur(10px);
-            border-radius: 20px;
-            padding: 30px;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3),
-                        0 0 0 1px rgba(0, 229, 255, 0.1),
-                        0 0 20px rgba(0, 229, 255, 0.2);
-            margin-bottom: 30px;
-        }
-        
-        .input-group {
-            margin-bottom: 25px;
-            position: relative;
-        }
-        
-        .input-group label {
-            display: block;
-            margin-bottom: 8px;
-            font-weight: 500;
-            color: #80deea;
-            font-size: 1rem;
-        }
-        
-        .input-group select, .input-group input {
-            width: 100%;
-            padding: 15px;
-            border: none;
-            border-radius: 12px;
-            background: rgba(255, 255, 255, 0.1);
-            color: #e0f7fa;
-            font-size: 1rem;
-            transition: all 0.3s ease;
-            outline: none;
-            border: 1px solid rgba(0, 229, 255, 0.3);
-        }
-        
-        .input-group select:focus, .input-group input:focus {
-            border-color: #00e5ff;
-            box-shadow: 0 0 15px rgba(0, 229, 255, 0.5);
-            background: rgba(255, 255, 255, 0.15);
-        }
-        
-        .input-group select option {
-            background: #0f172a;
-            color: #e0f7fa;
-        }
-        
-        .services {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 15px;
-            margin-bottom: 25px;
-        }
-        
-        .service-checkbox {
-            position: relative;
-        }
-        
-        .service-checkbox input {
-            position: absolute;
-            opacity: 0;
-            cursor: pointer;
-        }
-        
-        .service-checkbox label {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 15px;
-            background: rgba(255, 255, 255, 0.05);
-            border-radius: 12px;
-            border: 1px solid rgba(0, 229, 255, 0.2);
-            cursor: pointer;
-            transition: all 0.3s ease;
-            text-align: center;
             height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
         }
-        
-        .service-checkbox input:checked + label {
+
+        .particle {
+            position: absolute;
             background: rgba(0, 229, 255, 0.15);
-            border-color: #00e5ff;
-            box-shadow: 0 0 15px rgba(0, 229, 255, 0.3);
-            transform: translateY(-3px);
+            border-radius: 50%;
+            animation: floatParticle 12s infinite ease-in-out;
+            pointer-events: none;
         }
-        
-        .service-checkbox i {
-            font-size: 1.5rem;
-            margin-bottom: 8px;
-            color: #00e5ff;
+
+        @keyframes floatParticle {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.5;
+            }
+            90% {
+                opacity: 0.5;
+            }
+            100% {
+                transform: translateY(-20vh) rotate(360deg);
+                opacity: 0;
+            }
         }
-        
-        .service-checkbox span {
-            font-size: 0.9rem;
-            color: #e0f7fa;
-        }
-        
-        .service-checkbox .price {
-            font-size: 0.8rem;
-            color: #80deea;
-            margin-top: 5px;
-        }
-        
-        .calculate-btn {
+
+        /* MAIN GRID LAYOUT: Calculator + Holiday Sidebar */
+        .dashboard-grid {
+            max-width: 1400px;
             width: 100%;
-            padding: 18px;
-            background: linear-gradient(45deg, #00e5ff, #00b8d4);
-            border: none;
-            border-radius: 12px;
-            color: #0f172a;
-            font-size: 1.1rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            box-shadow: 0 5px 15px rgba(0, 229, 255, 0.4);
-            margin-bottom: 25px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 28px;
+            justify-content: center;
         }
-        
-        .calculate-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 20px rgba(0, 229, 255, 0.6);
+
+        .calculator-main {
+            flex: 3;
+            min-width: 300px;
         }
-        
-        .calculate-btn:active {
-            transform: translateY(0);
+
+        .holiday-sidebar {
+            flex: 1.2;
+            min-width: 260px;
+            background: rgba(5, 18, 24, 0.7);
+            backdrop-filter: blur(12px);
+            border-radius: 38px;
+            border: 1px solid rgba(0, 229, 255, 0.35);
+            box-shadow: 0 20px 32px rgba(0, 0, 0, 0.5);
+            padding: 20px 18px;
+            height: fit-content;
+            animation: slideInRight 0.6s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            transition: all 0.3s;
         }
-        
-        #result {
-            background: rgba(0, 0, 0, 0.3);
-            border-radius: 15px;
-            padding: 25px;
-            border: 1px solid rgba(0, 229, 255, 0.2);
-            transition: all 0.5s ease;
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
         }
-        
-        .result-header {
-            color: #00e5ff;
-            margin-bottom: 15px;
+
+        .holiday-sidebar h3 {
+            display: flex;
+            align-items: center;
+            gap: 12px;
             font-size: 1.3rem;
-            text-align: center;
-            text-shadow: 0 0 10px rgba(0, 229, 255, 0.5);
-        }
-        
-        .quote-details {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px;
+            font-weight: 700;
             margin-bottom: 20px;
+            border-left: 4px solid #00e5ff;
+            padding-left: 16px;
+            background: linear-gradient(120deg, #ffffff, #b2f0ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
-        
-        .quote-details p {
-            margin-bottom: 8px;
+
+        .holiday-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .holiday-item {
+            background: rgba(16, 45, 56, 0.55);
+            border-radius: 24px;
+            padding: 12px 16px;
+            transition: all 0.25s ease;
+            border: 1px solid rgba(0, 229, 255, 0.2);
+            backdrop-filter: blur(2px);
+        }
+
+        .holiday-item:hover {
+            transform: translateX(6px);
+            background: rgba(0, 170, 190, 0.25);
+            border-color: #00e5ff;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .holiday-date {
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: #88eaff;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .holiday-name {
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .holiday-icon {
+            color: #ffbf69;
+            font-size: 0.85rem;
+        }
+
+        .badge-holiday {
+            font-size: 0.7rem;
+            background: #00e5ff30;
+            border-radius: 24px;
+            padding: 3px 10px;
+            color: #b9f2ff;
+        }
+
+        /* ========= ANIMATED HEADER ========= */
+        .premium-header {
+            background: rgba(5, 18, 24, 0.75);
+            backdrop-filter: blur(12px);
+            border-radius: 48px;
+            margin-bottom: 28px;
+            padding: 18px 28px;
+            border: 1px solid rgba(0, 229, 255, 0.35);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            animation: slideDown 0.6s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo-brand {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .logo-container {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(145deg, #0f2f3a, #05161f);
+            border-radius: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 18px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.08);
+            border: 1px solid rgba(0, 229, 255, 0.6);
+            transition: all 0.3s ease;
+            animation: pulseGlow 3s infinite;
+        }
+
+        @keyframes pulseGlow {
+            0% {
+                box-shadow: 0 0 0 0 rgba(0, 229, 255, 0.3);
+                border-color: rgba(0, 229, 255, 0.6);
+            }
+            50% {
+                box-shadow: 0 0 0 8px rgba(0, 229, 255, 0.1);
+                border-color: rgba(0, 229, 255, 1);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(0, 229, 255, 0);
+                border-color: rgba(0, 229, 255, 0.6);
+            }
+        }
+
+        .logo-container:hover {
+            transform: scale(1.05) rotate(2deg);
+        }
+
+        .company-logo {
+            width: 68px;
+            height: 68px;
+            object-fit: contain;
+            filter: drop-shadow(0 2px 6px rgba(0,0,0,0.3));
+            animation: subtleFloat 3s infinite ease-in-out;
+        }
+
+        @keyframes subtleFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-3px); }
+        }
+
+        .brand-text h1 {
+            font-size: 2.1rem;
+            font-weight: 800;
+            background: linear-gradient(125deg, #ffffff, #a3f5ff, #4dd0e1);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -200%; }
+            100% { background-position: 200%; }
+        }
+
+        .badge-modern {
+            background: rgba(0, 229, 255, 0.12);
+            backdrop-filter: blur(4px);
+            padding: 8px 20px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            border: 1px solid rgba(0, 229, 255, 0.4);
+            animation: badgePulse 2s infinite;
+        }
+
+        @keyframes badgePulse {
+            0%, 100% { opacity: 0.9; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.02); }
+        }
+
+        /* Calculator card with fade-in */
+        .calculator-card {
+            background: rgba(8, 22, 30, 0.92);
+            backdrop-filter: blur(6px);
+            border-radius: 44px;
+            padding: 32px 36px;
+            border: 1px solid rgba(0, 229, 255, 0.28);
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.5);
+            animation: fadeInUp 0.7s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Input animations */
+        .input-group {
+            margin-bottom: 28px;
+            animation: fadeSlide 0.5s ease-out forwards;
+            opacity: 0;
+        }
+
+        .input-group:nth-child(1) { animation-delay: 0.05s; }
+        .input-group:nth-child(2) { animation-delay: 0.1s; }
+        .input-group:nth-child(3) { animation-delay: 0.15s; }
+        .input-group:nth-child(4) { animation-delay: 0.2s; }
+
+        @keyframes fadeSlide {
+            from {
+                opacity: 0;
+                transform: translateX(-15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .input-group label {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #d4f4ff;
             font-size: 0.95rem;
         }
-        
-        .quote-details strong {
-            color: #80deea;
+
+        .input-group select,
+        .input-group input {
+            width: 100%;
+            padding: 14px 18px;
+            background: rgba(18, 40, 50, 0.9);
+            border: 1.5px solid rgba(0, 229, 255, 0.4);
+            border-radius: 28px;
+            font-size: 1rem;
+            color: #ffffff;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            outline: none;
         }
-        
-        .quote-total {
-            text-align: center;
-            font-size: 1.8rem;
+
+        .input-group select:focus,
+        .input-group input:focus {
+            border-color: #00e5ff;
+            box-shadow: 0 0 0 4px rgba(0, 229, 255, 0.2);
+            transform: scale(1.01);
+        }
+
+        /* Service cards */
+        .services-section-title {
+            margin: 8px 0 20px 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
             font-weight: 700;
-            margin: 20px 0;
-            color: #00e5ff;
-            text-shadow: 0 0 15px rgba(0, 229, 255, 0.5);
+            font-size: 1.05rem;
+            animation: fadeSlide 0.5s ease-out 0.25s forwards;
+            opacity: 0;
         }
-        
-        .policy {
-            font-size: 0.85rem;
-            color: #b2ebf2;
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 18px;
+            margin-bottom: 32px;
+        }
+
+        .service-card {
+            position: relative;
+            cursor: pointer;
+            animation: scaleIn 0.4s ease-out forwards;
+            opacity: 0;
+            transform: scale(0.9);
+        }
+
+        .service-card:nth-child(1) { animation-delay: 0.3s; }
+        .service-card:nth-child(2) { animation-delay: 0.35s; }
+        .service-card:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes scaleIn {
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .service-card input {
+            position: absolute;
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .service-tile {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
             text-align: center;
-            margin-top: 15px;
-            padding-top: 15px;
-            border-top: 1px solid rgba(0, 229, 255, 0.2);
+            background: rgba(25, 58, 72, 0.6);
+            border-radius: 30px;
+            padding: 20px 12px;
+            border: 1px solid rgba(0, 229, 255, 0.3);
+            transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            backdrop-filter: blur(2px);
         }
-        
+
+        .service-tile:hover {
+            transform: translateY(-6px) scale(1.02);
+            background: rgba(0, 165, 180, 0.3);
+            border-color: #00e5ff;
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+        }
+
+        .service-card input:checked + .service-tile {
+            background: linear-gradient(145deg, #00a5bb30, #008f9f30);
+            border-color: #00e5ff;
+            box-shadow: 0 0 18px rgba(0, 229, 255, 0.5);
+            transform: scale(1.02);
+        }
+
+        .service-tile i {
+            font-size: 2.2rem;
+            margin-bottom: 12px;
+            color: #88eaff;
+            transition: transform 0.2s;
+        }
+
+        .service-tile:hover i {
+            transform: scale(1.1);
+        }
+
+        /* Animated button */
+        .btn-calculate {
+            width: 100%;
+            background: linear-gradient(95deg, #00b8cf, #008b9c);
+            border: none;
+            padding: 18px;
+            border-radius: 60px;
+            font-weight: 800;
+            font-size: 1.2rem;
+            color: #021118;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-calculate::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn-calculate:active::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-calculate:hover {
+            transform: translateY(-4px);
+            background: linear-gradient(95deg, #00e5ff, #00acc1);
+            box-shadow: 0 16px 28px rgba(0, 229, 255, 0.4);
+        }
+
+        /* Result panel */
+        .result-panel {
+            margin-top: 36px;
+            background: rgba(0, 0, 0, 0.55);
+            border-radius: 32px;
+            padding: 24px;
+            border: 1px solid rgba(0, 229, 255, 0.35);
+            transition: all 0.4s ease;
+            animation: fadeSlideUp 0.5s ease-out;
+        }
+
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .quote-details-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            background: #04101640;
+            border-radius: 28px;
+            padding: 18px;
+        }
+
+        .detail-block p {
+            margin: 12px 0;
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px dotted #2c8f9e;
+            padding-bottom: 8px;
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .detail-block p:hover {
+            transform: translateX(5px);
+            background: rgba(0, 229, 255, 0.05);
+            border-radius: 8px;
+            padding-left: 5px;
+        }
+
+        .total-final {
+            text-align: center;
+            background: #00e5ff18;
+            margin-top: 20px;
+            padding: 18px;
+            border-radius: 48px;
+            font-size: 1.8rem;
+            font-weight: 800;
+            animation: totalPulse 1.5s ease-out;
+        }
+
+        @keyframes totalPulse {
+            0% {
+                transform: scale(0.95);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.02);
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .policy-note {
+            margin-top: 20px;
+            font-size: 0.8rem;
+            text-align: center;
+            background: #0b2a2e40;
+            padding: 12px;
+            border-radius: 32px;
+        }
+
         .footer {
             text-align: center;
-            margin-top: 30px;
-            color: #80deea;
-            font-size: 0.9rem;
-            padding: 15px;
+            margin-top: 32px;
+            font-size: 0.8rem;
+            opacity: 0.85;
         }
-        
+
         .footer a {
             color: #00e5ff;
             text-decoration: none;
-            transition: all 0.3s ease;
+            transition: all 0.2s;
         }
-        
+
         .footer a:hover {
-            text-decoration: underline;
-            text-shadow: 0 0 10px rgba(0, 229, 255, 0.5);
+            text-shadow: 0 0 8px #00e5ff;
         }
-        
-        .developer {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            margin-top: 10px;
-        }
-        
-        @keyframes pulse {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.1); }
-            100% { transform: scale(1); }
-        }
-        
-        @keyframes glow {
-            0% { box-shadow: 0 0 5px rgba(0, 229, 255, 0.5); }
-            50% { box-shadow: 0 0 20px rgba(0, 229, 255, 0.8); }
-            100% { box-shadow: 0 0 5px rgba(0, 229, 255, 0.5); }
-        }
-        
-        /* Mobile Responsiveness */
-        @media (max-width: 768px) {
-            .calculator {
-                padding: 20px;
+
+        @media (max-width: 900px) {
+            .dashboard-grid {
+                flex-direction: column;
             }
-            
-            .logo-text {
-                font-size: 2.2rem;
+            .holiday-sidebar {
+                order: 2;
             }
-            
-            .logo-icon {
-                font-size: 2rem;
+            .calculator-main {
+                order: 1;
             }
-            
-            h1 {
-                font-size: 1.5rem;
+            .calculator-card {
+                padding: 24px;
             }
-            
-            .services {
-                grid-template-columns: 1fr 1fr;
-            }
-            
-            .quote-details {
+            .quote-details-grid {
                 grid-template-columns: 1fr;
             }
-            
-            .quote-total {
-                font-size: 1.5rem;
+            .brand-text h1 {
+                font-size: 1.6rem;
             }
         }
-        
-        @media (max-width: 480px) {
-            .services {
-                grid-template-columns: 1fr;
-            }
-            
-            .calculator {
-                padding: 15px;
-            }
-            
-            .input-group select, .input-group input {
-                padding: 12px;
-            }
+
+        .result-loading {
+            animation: shimmerResult 0.6s ease-out;
+        }
+
+        @keyframes shimmerResult {
+            0% { opacity: 0.5; transform: scale(0.98); }
+            100% { opacity: 1; transform: scale(1); }
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <div class="header">
-            <div class="logo">
-                <div class="logo-icon"><i class="fas fa-car-side"></i></div>
-                <div class="logo-text">CARETRIPS</div>
+
+<div class="bg-animation" id="particlesContainer"></div>
+
+<div class="dashboard-grid">
+    <!-- MAIN CALCULATOR SECTION -->
+    <div class="calculator-main">
+        <div class="premium-header">
+            <div class="header-inner">
+                <div class="logo-brand">
+                    <div class="logo-container">
+                        <img src="care.png" alt="CareTrips Logo" class="company-logo" id="companyLogo" onerror="this.src='https://placehold.co/200x200/0a2e3b/00e5ff?text=CARE'">
+                    </div>
+                    <div class="brand-text">
+                        <h1>CARETRIPS</h1>
+                        <div class="brand-tagline">
+                            <i class="fas fa-heartbeat"></i> Non-Emergency Medical Transportation company
+                            <!-- <span style="margin:0 6px">•</span> -->
+                            <!-- <i class="fas fa-shield-alt"></i> fully insured -->
+                        </div>
+                    </div>
+                </div>
+                <div class="badge-modern">
+                    <i class="fas fa-file-invoice-dollar"></i> instant quote •  Call: +1 214-238-9100
+                </div>
             </div>
-            <h1>Quote Calculator</h1>
-            <p class="subtitle">Calculate your transportation costs with our advanced algorithm</p>
         </div>
-        
-        <div class="calculator">
+
+        <div class="calculator-card">
             <div class="input-group">
-                <label for="dayType"><i class="fas fa-calendar-day"></i> Day Type</label>
+                <label><i class="fas fa-calendar-alt"></i> Service type</label>
                 <select id="dayType">
-                    <option value="sameDay">Same Day</option>
-                    <option value="weekday">Weekday</option>
-                    <option value="weekend">Weekend</option>
-                    <option value="holiday">Holiday</option>
-                    <option value="airport">Airport</option>
+                    <option value="weekdayAdvance">📅 Weekday (Advance Booking)</option>
+                    <option value="weekdaySameDay">⚡ Weekday Same-Day</option>
+                    <option value="weekend">🌸 Weekend (Advance)</option>
+                    <option value="weekendSameDay">🌟 Weekend Same-Day</option>
+                    <option value="holiday">🎉 Holiday / Special Date</option>
+                    <option value="airport">✈️ Airport Transportation</option>
+                    <option value="broda">🦽 Broda Chair Transport (specialized)</option>
                 </select>
             </div>
 
             <div class="input-group">
-                <label for="tripType"><i class="fas fa-route"></i> Trip Type</label>
+                <label><i class="fas fa-exchange-alt"></i> Trip type</label>
                 <select id="tripType">
-                    <option value="oneWay">One-Way</option>
-                    <option value="roundTrip">Round-Trip</option>
+                    <option value="oneWay">➡️ One-Way</option>
+                    <option value="roundTrip">🔄 Round-Trip / Multi-Leg</option>
                 </select>
             </div>
 
             <div class="input-group">
-                <label for="mileage"><i class="fas fa-road"></i> Total Mileage (one way)</label>
-                <input type="number" id="mileage" min="0" step="0.1" placeholder="Enter mileage for one leg">
+                <label><i class="fas fa-tachometer-alt"></i> Mileage (one way) <span style="color:#00e5ff; font-size:0.8rem;">*required</span></label>
+                <input type="number" id="mileage" placeholder="Enter mileage (e.g., 15.5 miles)" min="0" step="0.1">
             </div>
 
             <div class="input-group">
-                <label for="waitTime"><i class="fas fa-clock"></i> Wait Time (minutes)</label>
-                <input type="number" id="waitTime" min="0" step="1" placeholder="Enter wait time in minutes">
+                <label><i class="fas fa-hourglass-half"></i> Wait time (minutes) <span style="color:#00e5ff80; font-size:0.8rem;">(optional)</span></label>
+                <input type="number" id="waitTime" placeholder="Enter wait time" min="0" value="0">
             </div>
 
-            <label><i class="fas fa-concierge-bell"></i> Additional Services</label>
-            <div class="services">
-                <div class="service-checkbox">
+            <div class="services-section-title">
+                <i class="fas fa-concierge-bell"></i> <span>➕ Premium care add-ons</span>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
                     <input type="checkbox" id="oxygen">
-                    <label for="oxygen">
+                    <label for="oxygen" class="service-tile">
                         <i class="fas fa-lungs"></i>
-                        <span>Oxygen</span>
-                        <div class="price">$15.00</div>
+                        <span>Oxygen Support</span>
+                        <div class="service-price">+ $15.00</div>
                     </label>
                 </div>
-                
-                <div class="service-checkbox">
+                <div class="service-card">
                     <input type="checkbox" id="bariatric">
-                    <label for="bariatric">
-                        <i class="fas fa-weight"></i>
-                        <span>Bariatric</span>
-                        <div class="price">$25.00</div>
+                    <label for="bariatric" class="service-tile">
+                        <i class="fas fa-weight-hanging"></i>
+                        <span>Bariatric equipped</span>
+                        <div class="service-price">+ $25.00</div>
                     </label>
                 </div>
-                
-                <div class="service-checkbox">
+                <div class="service-card">
                     <input type="checkbox" id="covid">
-                    <label for="covid">
-                        <i class="fas fa-virus"></i>
-                        <span>COVID/Biohazard</span>
-                        <div class="price">$100.00</div>
+                    <label for="covid" class="service-tile">
+                        <i class="fas fa-shield-virus"></i>
+                        <span>COVID / Biohazard</span>
+                        <div class="service-price">+ $100.00</div>
                     </label>
                 </div>
             </div>
 
-            <button class="calculate-btn" onclick="calculateQuote()">
+            <button class="btn-calculate" onclick="animatedCalculate()">
                 <i class="fas fa-calculator"></i> Calculate Quote
             </button>
 
-            <div id="result"></div>
-        </div>
-        
-        <div class="footer">
-            <p>© 2025 CareTrips. All rights reserved.</p>
-            <div class="developer">
-                <span>Developed by</span>
-                <a href="https://alshytech.vercel.app/" target="_blank">Alshy Tech</a>
+            <div id="result" class="result-panel">
+                <div class="result-header-icon">
+                    <i class="fas fa-chart-line"></i> 
+                    <span>Ready for your quote</span>
+                </div>
+                <div style="text-align:center; opacity:0.7; padding:20px;">
+                    <i class="fas fa-car" style="font-size: 2rem; margin-bottom: 12px; display: block;"></i>
+                    <p>Enter your trip details above<br>Then click "Calculate Quote"</p>
+                </div>
             </div>
         </div>
     </div>
 
-    <script>
-        function calculateQuote() {
-            const dayType = document.getElementById('dayType').value;
-            const tripType = document.getElementById('tripType').value;
-            const mileage = parseFloat(document.getElementById('mileage').value) || 0;
-            const waitTime = parseInt(document.getElementById('waitTime').value) || 0;
-            const oxygen = document.getElementById('oxygen').checked;
-            const bariatric = document.getElementById('bariatric').checked;
-            const covid = document.getElementById('covid').checked;
+    <!-- HOLIDAY SIDEBAR - 2026 Official List -->
+    <div class="holiday-sidebar">
+        <h3><i class="fas fa-calendar-alt" style="color:#00e5ff;"></i> 2026 Holiday Dates</h3>
+        <div class="holiday-list">
+            <div class="holiday-item">
+                <div class="holiday-date"><i class="fas fa-calendar-day"></i>New Year's Day </div>
+                <div class="holiday-name">🎆 Thursday, Jan 1, 2026 <span class="badge-holiday">Holiday rate</span></div>
+            </div>
+            <div class="holiday-item">
+                <div class="holiday-date"><i class="fas fa-calendar-day"></i>Easter Sunday </div>
+                <div class="holiday-name">🐣 Sunday, Apr 5, 2026  <span class="badge-holiday">Holiday rate</span></div>
+            </div>
+            <div class="holiday-item">
+                <div class="holiday-date"><i class="fas fa-calendar-day"></i> Memorial Day</div>
+                <div class="holiday-name">🕊️ Monday, May 25, 2026 <span class="badge-holiday">Holiday rate</span></div>
+            </div>
+            <div class="holiday-item">
+                <div class="holiday-date"><i class="fas fa-calendar-day"></i> US Independence Day</div>
+                <div class="holiday-name"> Saturday, Jul 4, 2026  <span class="badge-holiday">Holiday rate</span></div>
+            </div>
+            <div class="holiday-item">
+                <div class="holiday-date"><i class="fas fa-calendar-day"></i> Labor Day</div>
+                <div class="holiday-name">👷Monday, Sep 7, 2026  <span class="badge-holiday">Holiday rate</span></div>
+            </div>
+            <div class="holiday-item">
+                <div class="holiday-date"><i class="fas fa-calendar-day"></i> Thanksgiving Eve</div>
+                <div class="holiday-name">🦃 Wednesday, Nov 25, 2026 <span class="badge-holiday">Holiday rate</span></div>
+            </div>
+            <div class="holiday-item">
+                <div class="holiday-date"><i class="fas fa-calendar-day"></i> Thanksgiving Day</div>
+                <div class="holiday-name">🍂 Thursday, Nov 26, 2026 <span class="badge-holiday">Holiday rate</span></div>
+            </div>
+            <div class="holiday-item">
+                <div class="holiday-date"><i class="fas fa-calendar-day"></i>  Christmas Eve</div>
+                <div class="holiday-name">🎄Thursday, Dec 24, 2026 <span class="badge-holiday">Holiday rate</span></div>
+            </div>
+            <div class="holiday-item">
+                <div class="holiday-date"><i class="fas fa-calendar-day"></i> Christmas Day</div>
+                <div class="holiday-name">🎁 Friday, Dec 25, 2026  <span class="badge-holiday">Holiday rate</span></div>
+            </div>
+            <div class="holiday-item">
+                <div class="holiday-date"><i class="fas fa-calendar-day"></i> New Year's Eve</div>
+                <div class="holiday-name">🥂 Thursday, Dec 31, 2026  <span class="badge-holiday">Holiday rate</span></div>
+            </div>
+        </div>
+        <div style="margin-top: 18px; font-size: 0.7rem; text-align: center; opacity: 0.7; border-top: 1px dashed #2f8b9e; padding-top: 14px;">
+            <i class="fas fa-info-circle"></i> Select "Holiday" in service type to apply special rates
+        </div>
+    </div>
+</div>
 
-            if (mileage < 0 || waitTime < 0) {
-                document.getElementById('result').innerHTML = '<div class="result-header">Error</div><p class="error">Mileage and wait time cannot be negative.</p>';
-                return;
-            }
+<div class="footer">
+    <p>© 2026 CareTrips — specialized medical transport • ADA certified</p>
+    <p>Developed by <a href="https://alshytech.vercel.app/" target="_blank">Alshy Tech</a> <i class="fas fa-wheelchair"></i> 24/7 support</p>
+</div>
 
-            let baseFee = 0;
-            let mileageRate = 0;
-            let waitTimeRate = 1.00; // $1.00/min
-            let legs = tripType === 'roundTrip' ? 2 : 1;
+<script>
+    // background particles
+    function createParticles() {
+        const container = document.getElementById('particlesContainer');
+        if (!container) return;
+        const particleCount = 40;
+        for (let i = 0; i < particleCount; i++) {
+            const particle = document.createElement('div');
+            particle.classList.add('particle');
+            const size = Math.random() * 6 + 2;
+            particle.style.width = size + 'px';
+            particle.style.height = size + 'px';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDuration = Math.random() * 15 + 8 + 's';
+            particle.style.animationDelay = Math.random() * 10 + 's';
+            particle.style.opacity = Math.random() * 0.4 + 0.1;
+            container.appendChild(particle);
+        }
+    }
+    createParticles();
 
-            // Rate settings based on day type
+    // core calculation with all rate rules (NO automatic mileage)
+    function calculateQuoteCore() {
+        const dayType = document.getElementById('dayType').value;
+        const tripType = document.getElementById('tripType').value;
+        let mileage = parseFloat(document.getElementById('mileage').value);
+        mileage = isNaN(mileage) ? 0 : mileage;
+        let waitTime = parseFloat(document.getElementById('waitTime').value);
+        waitTime = isNaN(waitTime) ? 0 : waitTime;
+
+        const oxygen = document.getElementById('oxygen').checked;
+        const bariatric = document.getElementById('bariatric').checked;
+        const covid = document.getElementById('covid').checked;
+
+        const legs = tripType === "roundTrip" ? 2 : 1;
+        const isLongDistance = mileage > 40;
+
+        let baseFee = 0, mileageRate = 0, cancellationFee = 0, mileageTotal = 0;
+        let showBrodaMessage = false;
+        let effectiveType = "";
+        const waitRate = 1.00;
+
+        if (dayType === "broda") {
+            baseFee = 200; mileageRate = 7; cancellationFee = 100;
+            mileageTotal = mileage * mileageRate * legs;
+            showBrodaMessage = true;
+            effectiveType = "🦽 Broda Chair Transport (specialized)";
+        }
+        else if (dayType === "holiday") {
+            baseFee = 65; mileageRate = 6.5; cancellationFee = 65;
+            mileageTotal = mileage * mileageRate * legs;
+            effectiveType = "🎉 Holiday / Special Date (Peak)";
+        }
+        else if (dayType === "airport") {
+            baseFee = 75; mileageRate = 7.5; cancellationFee = 75;
+            mileageTotal = mileage * mileageRate * legs;
+            effectiveType = "✈️ Airport Transportation (priority)";
+        }
+        else if (isLongDistance) {
+            baseFee = 45; mileageRate = 4.5; cancellationFee = 45;
+            const emptyMiles = mileage / 2;
+            mileageTotal = (mileage + emptyMiles) * mileageRate * legs;
+            effectiveType = "🗺️ Long Distance (40+ miles)";
+        }
+        else {
             switch (dayType) {
-                case 'sameDay':
-                    baseFee = 50.00;
-                    mileageRate = 5.00;
+                case "weekdayAdvance":
+                    baseFee = (tripType === "oneWay") ? 50 : 45;
+                    mileageRate = (tripType === "oneWay") ? 5 : 4.5;
+                    cancellationFee = (tripType === "oneWay") ? 50 : 45;
+                    effectiveType = "📆 Weekday (Advance Booking)";
                     break;
-                case 'weekday':
-                    baseFee = tripType === 'oneWay' ? 50.00 : 45.00;
-                    mileageRate = tripType === 'oneWay' ? 5.00 : 4.50;
+                case "weekdaySameDay":
+                    baseFee = (tripType === "oneWay") ? 55 : 50;
+                    mileageRate = (tripType === "oneWay") ? 5.5 : 5;
+                    cancellationFee = (tripType === "oneWay") ? 55 : 50;
+                    effectiveType = "⚡ Weekday Same-Day";
                     break;
-                case 'weekend':
-                    baseFee = 55.00;
-                    mileageRate = 5.50;
+                case "weekend":
+                    baseFee = 55; mileageRate = 5.5; cancellationFee = 55;
+                    effectiveType = "🌸 Weekend Advance";
                     break;
-                case 'holiday':
-                    baseFee = 65.00;
-                    mileageRate = 6.50;
+                case "weekendSameDay":
+                    baseFee = 60; mileageRate = 6; cancellationFee = 60;
+                    effectiveType = "🌟 Weekend Same-Day";
                     break;
-                case 'airport':
-                    baseFee = 75.00;
-                    mileageRate = 5.50;
-                    break;
+                default:
+                    baseFee = 50; mileageRate = 5; cancellationFee = 50;
+                    effectiveType = "Standard Transport";
             }
+            mileageTotal = mileage * mileageRate * legs;
+        }
 
-            // ✅ Correct calculation: apply legs to both base fee and mileage
-            let totalBase = baseFee * legs;
-            let totalMileage = mileage * mileageRate * legs;
-            let totalWait = waitTime * waitTimeRate;
-            let totalExtras = 0;
-            if (oxygen) totalExtras += 15.00;
-            if (bariatric) totalExtras += 25.00;
-            if (covid) totalExtras += 100.00;
-            totalExtras *= legs; // Multiply extras by number of legs to fix the issue
+        const totalBase = baseFee * legs;
+        const waitTotal = waitTime * waitRate;
 
-            let totalCost = totalBase + totalMileage + totalWait + totalExtras;
+        let extras = 0;
+        if (oxygen) extras += 15;
+        if (bariatric) extras += 25;
+        if (covid) extras += 100;
+        extras *= legs;
 
-            // Display result with per-leg breakdown
-            let resultHtml = `
-                <div class="result-header">Quote Details</div>
-                <div class="quote-details">
-                    <div>
-                        <p><strong>Day Type:</strong> ${dayType.charAt(0).toUpperCase() + dayType.slice(1)}</p>
-                        <p><strong>Trip Type:</strong> ${tripType === 'oneWay' ? 'One-Way' : 'Round-Trip'}</p>
-                        <p><strong>Mileage:</strong> ${mileage} miles (per leg)</p>
-                        <p><strong>Wait Time:</strong> ${waitTime} minutes</p>
+        const total = totalBase + mileageTotal + waitTotal + extras;
+
+        let addonsList = [];
+        if (oxygen) addonsList.push("Oxygen ($15)");
+        if (bariatric) addonsList.push("Bariatric ($25)");
+        if (covid) addonsList.push("COVID/Biohazard ($100)");
+        const addonsText = addonsList.length ? addonsList.join(", ") : "None";
+
+        let policyMessage = "";
+        if (showBrodaMessage) {
+            policyMessage = `<i class="fas fa-info-circle"></i> <strong style="color:#FFD966;">Broda Chair Transport:</strong> Billing department will provide final confirmation; cancellation fee $${cancellationFee.toFixed(2)}.`;
+        } else if (isLongDistance) {
+            policyMessage = `<i class="fas fa-road"></i> <strong>Long-distance note:</strong> Cancellation within 24h may incur half-mileage charges. Standard fee $${cancellationFee.toFixed(2)}.`;
+        } else {
+            policyMessage = `<i class="fas fa-clock"></i> Cancellation within 24 hours will incur <strong>$${cancellationFee.toFixed(2)}</strong> fee. Full payment required at booking.`;
+        }
+
+        return { effectiveType, tripType, mileage, waitTime, addonsText, totalBase, mileageTotal, waitTotal, extras, cancellationFee, total, policyMessage, legs };
+    }
+
+    function animatedCalculate() {
+        const resultDiv = document.getElementById('result');
+        const mileageInput = document.getElementById('mileage').value;
+        
+        if (!mileageInput || mileageInput.trim() === "" || parseFloat(mileageInput) === 0) {
+            resultDiv.classList.add('result-loading');
+            setTimeout(() => {
+                resultDiv.innerHTML = `
+                    <div class="result-header-icon">
+                        <i class="fas fa-exclamation-triangle" style="color: #ffaa44;"></i> 
+                        <span>Mileage Required</span>
                     </div>
-                    <div>
-                        <p><strong>Base Fee:</strong> $${totalBase.toFixed(2)} (${legs} × $${baseFee.toFixed(2)})</p>
-                        <p><strong>Mileage Cost:</strong> $${totalMileage.toFixed(2)} (${mileage} mi × $${mileageRate.toFixed(2)}/mi × ${legs} legs)</p>
-                        <p><strong>Wait Time Cost:</strong> $${totalWait.toFixed(2)} (${waitTime} min × $${waitTimeRate.toFixed(2)}/min)</p>
-                        <p><strong>Additional Services:</strong> $${totalExtras.toFixed(2)}</p>
+                    <div style="text-align:center; opacity:0.9; padding:20px;">
+                        <i class="fas fa-road" style="font-size: 2rem; margin-bottom: 12px; display: block; color: #ffaa44;"></i>
+                        <p style="color: #ffdd99;">Please enter the mileage for your trip</p>
+                        <p style="font-size: 0.85rem; margin-top: 10px;">Mileage is required to calculate an accurate quote</p>
+                    </div>
+                `;
+                resultDiv.classList.remove('result-loading');
+            }, 150);
+            return;
+        }
+        
+        resultDiv.classList.add('result-loading');
+        setTimeout(() => {
+            const data = calculateQuoteCore();
+            const resultHTML = `
+                <div class="result-header-icon">
+                    <i class="fas fa-file-invoice"></i> 
+                    <span>Quote summary • ${data.effectiveType}</span>
+                </div>
+                <div class="quote-details-grid">
+                    <div class="detail-block">
+                        <p><span><i class="fas fa-tag"></i> Service type</span> <strong>${data.effectiveType}</strong></p>
+                        <p><span><i class="fas fa-random"></i> Trip type</span> <strong>${data.tripType === 'roundTrip' ? 'Round-Trip / Multi-Leg (2x legs)' : 'One-Way (single leg)'}</strong></p>
+                        <p><span><i class="fas fa-chart-line"></i> One-way mileage</span> <strong>${data.mileage} miles</strong></p>
+                        <p><span><i class="fas fa-stopwatch"></i> Wait minutes</span> <strong>${data.waitTime} min @ $1/min</strong></p>
+                        <p><span><i class="fas fa-hand-holding-heart"></i> Add-ons</span> <strong>${data.addonsText}</strong></p>
+                    </div>
+                    <div class="detail-block">
+                        <p><span><i class="fas fa-flag-checkered"></i> Base fare (${data.legs} leg${data.legs>1 ? 's' : ''})</span> <strong>$${data.totalBase.toFixed(2)}</strong></p>
+                        <p><span><i class="fas fa-gas-pump"></i> Mileage fee</span> <strong>$${data.mileageTotal.toFixed(2)}</strong></p>
+                        <p><span><i class="fas fa-hourglass-start"></i> Waiting time</span> <strong>$${data.waitTotal.toFixed(2)}</strong></p>
+                        <p><span><i class="fas fa-plus-circle"></i> Extras (× legs)</span> <strong>$${data.extras.toFixed(2)}</strong></p>
+                        <p><span><i class="fas fa-ban"></i> Cancellation fee</span> <strong>$${data.cancellationFee.toFixed(2)}</strong></p>
                     </div>
                 </div>
-                <div class="quote-total">Total: $${totalCost.toFixed(2)}</div>
-                <p class="policy"><em>Full payment required at booking via credit/debit card.<br></em>
-                    <strong>Cancellation Policy:</strong> Refundable only if cancelled more than 24 hours in advance. Late cancellations or no-shows incur a $55.00 fee.</p>
+                <div class="total-final">
+                    <i class="fas fa-dollar-sign"></i> TOTAL QUOTE: <span style="font-size: 2rem;">$${data.total.toFixed(2)}</span>
+                </div>
+                <div class="policy-note">
+                    ${data.policyMessage}
+                    ${!data.policyMessage.includes('Broda') && !data.policyMessage.includes('Long-distance') ? '<br><i class="fas fa-credit-card"></i> Secure booking · 24h cancellation policy' : ''}
+                </div>
             `;
-            document.getElementById('result').innerHTML = resultHtml;
-            
-            // Add animation to the result
-            const resultElement = document.getElementById('result');
-            resultElement.style.animation = 'glow 2s ease';
-            setTimeout(() => {
-                resultElement.style.animation = '';
-            }, 2000);
+            resultDiv.innerHTML = resultHTML;
+            resultDiv.classList.remove('result-loading');
+            resultDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }, 150);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+        const mileageField = document.getElementById('mileage');
+        if (mileageField) {
+            mileageField.value = "";
+            mileageField.placeholder = "Enter mileage (e.g., 15.5 miles)";
         }
-    </script>
+        const waitField = document.getElementById('waitTime');
+        if (waitField && waitField.value === "") waitField.value = "0";
+        const resultDiv = document.getElementById('result');
+        if (resultDiv && resultDiv.innerHTML.includes("Ready for your quote")) {
+            // maintain friendly message
+        } else if (resultDiv) {
+            resultDiv.innerHTML = `<div class="result-header-icon"><i class="fas fa-chart-line"></i> <span>Ready for your quote</span></div><div style="text-align:center; opacity:0.7; padding:20px;"><i class="fas fa-car" style="font-size: 2rem; margin-bottom: 12px; display: block;"></i><p>Enter your trip details above<br>Then click "Calculate Quote"</p></div>`;
+        }
+    });
+</script>
 </body>
 </html>
